@@ -1,0 +1,31 @@
+"Actúa como un desarrollador Full-Stack experto y construye una plataforma web educativa interactiva. El stack tecnológico debe ser React (Vite) para el frontend, Node.js (Express) para el backend y una base de datos local como SQLite (o un array en memoria para el prototipo inicial).
+
+    La aplicación es para estudiantes de sexto grado y se enfoca en el tema 'Operaciones básicas con números enteros'. No debes usar ninguna API externa de Inteligencia Artificial; toda la lógica de evaluación debe ser programática.
+
+    Requisitos principales:
+
+        Sistema de Usuarios Básico: Crea un inicio de sesión simulado para separar dos roles: 'Estudiante' y 'Profesor'.
+
+        Base de Datos de Preguntas (Estructura vital): Crea un banco de 5 a 10 preguntas en formato JSON. Cada pregunta debe tener: id, enunciado, opciones, respuesta_correcta y, muy importante, una propiedad llamada tema_asociado (ej. 'Suma de números con distinto signo', 'Ley de signos en multiplicación').
+
+        Vista del Estudiante:
+
+            Módulo de Estudio: Breve teoría y ejemplos de suma, resta, multiplicación y división de enteros.
+
+            Guía Interactiva: El formulario para responder las preguntas del banco de datos.
+
+            Motor de Evaluación Programático: Al enviar la guía, el sistema debe comparar las respuestas con la respuesta_correcta. Debe calcular la calificación sobre 100. Además, por cada respuesta incorrecta, debe extraer el tema_asociado y generar un mensaje final de retroalimentación estructurado (ej. 'Obtuviste 60/100. Hemos detectado que debes reforzar los siguientes temas: 1. Ley de signos en multiplicación. 2. Resta de números negativos.'). Muestra este resultado en la interfaz.
+
+        Vista del Profesor (Dashboard Admin):
+
+            Una tabla que consolide los resultados de los estudiantes evaluados. Columnas: Nombre del Estudiante, Calificación Final, y una columna de 'Temas a Reforzar' que liste las deficiencias detectadas por el algoritmo.
+
+    Configura el proyecto, instala las dependencias necesarias de React y Express, y asegúrate de que tanto el cliente como el servidor se ejecuten simultáneamente y se comuniquen correctamente en el entorno de Replit."
+
+Cómo funcionará este enfoque
+
+    Velocidad: Al procesar todo en tu propio servidor (o incluso en el mismo navegador del usuario), el resultado será instantáneo.
+
+    Precisión: El feedback es exacto, ya que está directamente atado al tema de la pregunta que el estudiante falló, sin riesgo de alucinaciones por parte de una IA.
+
+    Escalabilidad: Si en el futuro quieres agregar fracciones o álgebra, solo necesitas agregar un nuevo archivo con preguntas, respuestas correctas y las etiquetas de los temas a reforzar.
