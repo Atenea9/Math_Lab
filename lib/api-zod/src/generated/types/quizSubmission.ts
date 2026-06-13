@@ -6,8 +6,11 @@
  * OpenAPI spec version: 0.1.0
  */
 import type { Answer } from './answer';
+import type { QuizSubmissionMode } from './quizSubmissionMode';
 
 export interface QuizSubmission {
   student_name: string;
   answers: Answer[];
+  /** Mode of the quiz submission */
+  mode?: QuizSubmissionMode;
 }

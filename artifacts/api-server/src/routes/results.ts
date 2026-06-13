@@ -24,9 +24,10 @@ router.get("/results", async (req, res) => {
 });
 
 router.post("/results", async (req, res) => {
-  const { student_name, answers } = req.body as {
+  const { student_name, answers, mode } = req.body as {
     student_name: string;
     answers: { question_id: number; selected_option: string }[];
+    mode?: "practice" | "game" | "evaluation";
   };
 
   if (!student_name || !Array.isArray(answers)) {
@@ -49,33 +50,36 @@ router.post("/results", async (req, res) => {
     }
   }
 
-  const total = questions.length;
-  const score = Math.round((correct / total) * 100);
+  const total = answers.length;
+  const scoreOutOf100 = total > 0 ? Math.round((correct / total) * 100) : 0;
 
   let feedback: string;
   if (topicsToReinforce.length === 0) {
-    feedback = `¡Excelente! Obtuviste ${score}/100. ¡Dominas todos los temas de números enteros!`;
+    feedback = `¡Excelente! Obtuviste ${scoreOutOf100}/100. ¡Dominas todos los temas trabajados!`;
   } else {
     const topicList = topicsToReinforce.map((t, i) => `${i + 1}. ${t}`).join(". ");
-    feedback = `Obtuviste ${score}/100. Hemos detectado que debes reforzar los siguientes temas: ${topicList}.`;
+    feedback = `Obtuviste ${scoreOutOf100}/100. Debes reforzar: ${topicList}.`;
   }
 
-  try {
-    await db.insert(resultsTable).values({
-      student_name,
-      score,
-      total,
-      topics_to_reinforce: JSON.stringify(topicsToReinforce),
-    });
-  } catch (err) {
-    req.log.error({ err }, "Error saving result");
-    res.status(500).json({ error: "Error al guardar resultado" });
-    return;
+  // Only persist evaluation and game results (not practice)
+  if (mode === "evaluation" || mode === "game" || mode === undefined) {
+    try {
+      await db.insert(resultsTable).values({
+        student_name,
+        score: scoreOutOf100,
+        total,
+        topics_to_reinforce: JSON.stringify(topicsToReinforce),
+      });
+    } catch (err) {
+      req.log.error({ err }, "Error saving result");
+      res.status(500).json({ error: "Error al guardar resultado" });
+      return;
+    }
   }
 
   res.json({
     student_name,
-    score,
+    score: scoreOutOf100,
     total,
     feedback,
     topics_to_reinforce: topicsToReinforce,

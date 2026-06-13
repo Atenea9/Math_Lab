@@ -63,6 +63,18 @@ export interface Question {
   tema_asociado: string;
 }
 
+/**
+ * Mode of the quiz submission
+ */
+export type QuizSubmissionMode = typeof QuizSubmissionMode[keyof typeof QuizSubmissionMode];
+
+
+export const QuizSubmissionMode = {
+  practice: 'practice',
+  game: 'game',
+  evaluation: 'evaluation',
+} as const;
+
 export interface Answer {
   question_id: number;
   selected_option: string;
@@ -71,6 +83,8 @@ export interface Answer {
 export interface QuizSubmission {
   student_name: string;
   answers: Answer[];
+  /** Mode of the quiz submission */
+  mode?: QuizSubmissionMode;
 }
 
 export interface EvaluationResult {
@@ -101,4 +115,9 @@ export interface StatsSummary {
   top_failing_topics: string[];
   score_distribution: ScoreBucket[];
 }
+
+export type GetQuestionsParams = {
+topic?: string;
+count?: number;
+};
 

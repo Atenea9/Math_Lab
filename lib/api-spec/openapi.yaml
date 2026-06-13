@@ -80,7 +80,18 @@ paths:
     get:
       operationId: getQuestions
       tags: [questions]
-      summary: Get all questions in the bank
+      summary: Get questions, optionally filtered by topic and count
+      parameters:
+        - name: topic
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: count
+          in: query
+          required: false
+          schema:
+            type: integer
       responses:
         "200":
           description: List of questions
@@ -207,6 +218,10 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/Answer"
+        mode:
+          type: string
+          enum: [practice, game, evaluation]
+          description: Mode of the quiz submission
 
     Answer:
       type: object

@@ -22,6 +22,7 @@ import type {
 import type {
   AuthUser,
   EvaluationResult,
+  GetQuestionsParams,
   HealthStatus,
   LoginInput,
   Question,
@@ -337,20 +338,27 @@ export const useLogout = <TError = ErrorType<unknown>,
       return useMutation(getLogoutMutationOptions(options));
     }
 
-export const getGetQuestionsUrl = () => {
+export const getGetQuestionsUrl = (params?: GetQuestionsParams,) => {
+  const normalizedParams = new URLSearchParams();
 
+  Object.entries(params || {}).forEach(([key, value]) => {
 
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : value.toString())
+    }
+  });
 
+  const stringifiedParams = normalizedParams.toString();
 
-  return `/api/questions`
+  return stringifiedParams.length > 0 ? `/api/questions?${stringifiedParams}` : `/api/questions`
 }
 
 /**
- * @summary Get all questions in the bank
+ * @summary Get questions, optionally filtered by topic and count
  */
-export const getQuestions = async ( options?: RequestInit): Promise<Question[]> => {
+export const getQuestions = async (params?: GetQuestionsParams, options?: RequestInit): Promise<Question[]> => {
 
-  return customFetch<Question[]>(getGetQuestionsUrl(),
+  return customFetch<Question[]>(getGetQuestionsUrl(params),
   {
     ...options,
     method: 'GET'
@@ -363,23 +371,23 @@ export const getQuestions = async ( options?: RequestInit): Promise<Question[]> 
 
 
 
-export const getGetQuestionsQueryKey = () => {
+export const getGetQuestionsQueryKey = (params?: GetQuestionsParams,) => {
     return [
-    `/api/questions`
+    `/api/questions`, ...(params ? [params] : [])
     ] as const;
     }
 
 
-export const getGetQuestionsQueryOptions = <TData = Awaited<ReturnType<typeof getQuestions>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getQuestions>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+export const getGetQuestionsQueryOptions = <TData = Awaited<ReturnType<typeof getQuestions>>, TError = ErrorType<unknown>>(params?: GetQuestionsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getQuestions>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetQuestionsQueryKey();
+  const queryKey =  queryOptions?.queryKey ?? getGetQuestionsQueryKey(params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getQuestions>>> = ({ signal }) => getQuestions({ signal, ...requestOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getQuestions>>> = ({ signal }) => getQuestions(params, { signal, ...requestOptions });
 
 
 
@@ -393,15 +401,15 @@ export type GetQuestionsQueryError = ErrorType<unknown>
 
 
 /**
- * @summary Get all questions in the bank
+ * @summary Get questions, optionally filtered by topic and count
  */
 
 export function useGetQuestions<TData = Awaited<ReturnType<typeof getQuestions>>, TError = ErrorType<unknown>>(
-  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getQuestions>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+ params?: GetQuestionsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getQuestions>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
 
  ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
 
-  const queryOptions = getGetQuestionsQueryOptions(options)
+  const queryOptions = getGetQuestionsQueryOptions(params,options)
 
   const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
 

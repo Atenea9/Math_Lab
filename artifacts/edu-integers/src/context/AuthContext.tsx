@@ -57,7 +57,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = async () => {
     try {
-      await logoutMutation.mutateAsync({});
+      await logoutMutation.mutateAsync(undefined as unknown as void);
     } finally {
       setUser(null);
       localStorage.removeItem("mathlab_user");

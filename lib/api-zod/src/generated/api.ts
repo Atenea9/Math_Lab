@@ -48,8 +48,13 @@ export const GetMeResponse = zod.object({
 
 
 /**
- * @summary Get all questions in the bank
+ * @summary Get questions, optionally filtered by topic and count
  */
+export const GetQuestionsQueryParams = zod.object({
+  "topic": zod.coerce.string().optional(),
+  "count": zod.coerce.number().optional()
+})
+
 export const GetQuestionsResponseItem = zod.object({
   "id": zod.number(),
   "enunciado": zod.string(),
@@ -82,7 +87,8 @@ export const SubmitResultBody = zod.object({
   "answers": zod.array(zod.object({
   "question_id": zod.number(),
   "selected_option": zod.string()
-}))
+})),
+  "mode": zod.enum(['practice', 'game', 'evaluation']).optional().describe('Mode of the quiz submission')
 })
 
 export const SubmitResultResponse = zod.object({
