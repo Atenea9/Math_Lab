@@ -23,10 +23,12 @@ import type {
   AuthUser,
   EvaluationResult,
   GetQuestionsParams,
+  GetResultsParams,
   HealthStatus,
   LoginInput,
   Question,
   QuizSubmission,
+  RegisteredStudent,
   StatsSummary,
   StudentResult
 } from './api.schemas';
@@ -354,7 +356,7 @@ export const getGetQuestionsUrl = (params?: GetQuestionsParams,) => {
 }
 
 /**
- * @summary Get questions, optionally filtered by topic and count
+ * @summary Get questions, optionally filtered by topic, tipo and count
  */
 export const getQuestions = async (params?: GetQuestionsParams, options?: RequestInit): Promise<Question[]> => {
 
@@ -401,7 +403,7 @@ export type GetQuestionsQueryError = ErrorType<unknown>
 
 
 /**
- * @summary Get questions, optionally filtered by topic and count
+ * @summary Get questions, optionally filtered by topic, tipo and count
  */
 
 export function useGetQuestions<TData = Awaited<ReturnType<typeof getQuestions>>, TError = ErrorType<unknown>>(
@@ -422,20 +424,27 @@ export function useGetQuestions<TData = Awaited<ReturnType<typeof getQuestions>>
 
 
 
-export const getGetResultsUrl = () => {
+export const getGetResultsUrl = (params?: GetResultsParams,) => {
+  const normalizedParams = new URLSearchParams();
 
+  Object.entries(params || {}).forEach(([key, value]) => {
 
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : value.toString())
+    }
+  });
 
+  const stringifiedParams = normalizedParams.toString();
 
-  return `/api/results`
+  return stringifiedParams.length > 0 ? `/api/results?${stringifiedParams}` : `/api/results`
 }
 
 /**
- * @summary Get all student results (teacher only)
+ * @summary Get student results (teacher only)
  */
-export const getResults = async ( options?: RequestInit): Promise<StudentResult[]> => {
+export const getResults = async (params?: GetResultsParams, options?: RequestInit): Promise<StudentResult[]> => {
 
-  return customFetch<StudentResult[]>(getGetResultsUrl(),
+  return customFetch<StudentResult[]>(getGetResultsUrl(params),
   {
     ...options,
     method: 'GET'
@@ -448,23 +457,23 @@ export const getResults = async ( options?: RequestInit): Promise<StudentResult[
 
 
 
-export const getGetResultsQueryKey = () => {
+export const getGetResultsQueryKey = (params?: GetResultsParams,) => {
     return [
-    `/api/results`
+    `/api/results`, ...(params ? [params] : [])
     ] as const;
     }
 
 
-export const getGetResultsQueryOptions = <TData = Awaited<ReturnType<typeof getResults>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getResults>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+export const getGetResultsQueryOptions = <TData = Awaited<ReturnType<typeof getResults>>, TError = ErrorType<unknown>>(params?: GetResultsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getResults>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getGetResultsQueryKey();
+  const queryKey =  queryOptions?.queryKey ?? getGetResultsQueryKey(params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getResults>>> = ({ signal }) => getResults({ signal, ...requestOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getResults>>> = ({ signal }) => getResults(params, { signal, ...requestOptions });
 
 
 
@@ -478,15 +487,15 @@ export type GetResultsQueryError = ErrorType<unknown>
 
 
 /**
- * @summary Get all student results (teacher only)
+ * @summary Get student results (teacher only)
  */
 
 export function useGetResults<TData = Awaited<ReturnType<typeof getResults>>, TError = ErrorType<unknown>>(
-  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getResults>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+ params?: GetResultsParams, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getResults>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
 
  ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
 
-  const queryOptions = getGetResultsQueryOptions(options)
+  const queryOptions = getGetResultsQueryOptions(params,options)
 
   const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
 
@@ -569,6 +578,83 @@ export const useSubmitResult = <TError = ErrorType<unknown>,
       > => {
       return useMutation(getSubmitResultMutationOptions(options));
     }
+
+export const getGetStudentsUrl = () => {
+
+
+
+
+  return `/api/students`
+}
+
+/**
+ * @summary Get list of registered students (students who have submitted any result)
+ */
+export const getStudents = async ( options?: RequestInit): Promise<RegisteredStudent[]> => {
+
+  return customFetch<RegisteredStudent[]>(getGetStudentsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetStudentsQueryKey = () => {
+    return [
+    `/api/students`
+    ] as const;
+    }
+
+
+export const getGetStudentsQueryOptions = <TData = Awaited<ReturnType<typeof getStudents>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getStudents>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetStudentsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getStudents>>> = ({ signal }) => getStudents({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getStudents>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetStudentsQueryResult = NonNullable<Awaited<ReturnType<typeof getStudents>>>
+export type GetStudentsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary Get list of registered students (students who have submitted any result)
+ */
+
+export function useGetStudents<TData = Awaited<ReturnType<typeof getStudents>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getStudents>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetStudentsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
 
 export const getGetStatsSummaryUrl = () => {
 

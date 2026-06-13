@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { useLocation } from "wouter";
 import { useGetQuestions, useSubmitResult, Question, EvaluationResult, getGetQuestionsQueryKey } from "@workspace/api-client-react";
@@ -476,9 +476,9 @@ function PracticeQuiz({ topic, onBack, onGoToTheory }: { topic: Topic, onBack: (
 // ---------------------------------------------------------------------------
 
 function GameModule({ userName, onGoToTheory }: { userName: string, onGoToTheory: (topic: string) => void }) {
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [gameId, setGameId] = useState<number | null>(null);
 
-  if (!isPlaying) {
+  if (!gameId) {
     return (
       <div className="max-w-xl mx-auto text-center space-y-8 py-12">
         <div className="w-32 h-32 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto">
@@ -487,9 +487,9 @@ function GameModule({ userName, onGoToTheory }: { userName: string, onGoToTheory
         <div>
           <h2 className="text-4xl font-extrabold text-slate-800 mb-4">Desafío Enteros</h2>
           <p className="text-lg text-slate-600 mb-8">
-            Pon a prueba tu agilidad mental. 15 preguntas de todos los temas. Suma puntos y registra tu récord.
+            Pon a prueba tu agilidad mental. <strong>15 preguntas</strong>: 5 de operaciones y 10 de problemas de contexto. ¡Suma puntos y registra tu récord!
           </p>
-          <Button size="lg" onClick={() => setIsPlaying(true)} className="h-14 px-8 text-lg font-bold rounded-2xl w-full sm:w-auto shadow-lg shadow-primary/20 hover-elevate-2" data-testid="btn-start-game">
+          <Button size="lg" onClick={() => setGameId(Date.now())} className="h-14 px-8 text-lg font-bold rounded-2xl w-full sm:w-auto shadow-lg shadow-primary/20 hover-elevate-2" data-testid="btn-start-game">
             <Gamepad2 className="mr-2" /> Comenzar Juego
           </Button>
         </div>
@@ -497,12 +497,24 @@ function GameModule({ userName, onGoToTheory }: { userName: string, onGoToTheory
     );
   }
 
-  return <GameActive userName={userName} onGoToTheory={onGoToTheory} onRestart={() => setIsPlaying(false)} />;
+  return <GameActive userName={userName} onGoToTheory={onGoToTheory} gameId={gameId} onRestart={() => setGameId(null)} />;
 }
 
-function GameActive({ userName, onGoToTheory, onRestart }: { userName: string, onGoToTheory: (topic: string) => void, onRestart: () => void }) {
-  const { data: questions, isLoading } = useGetQuestions({ count: 15 }, { query: { queryKey: getGetQuestionsQueryKey({ count: 15 }) } });
+function GameActive({ userName, onGoToTheory, onRestart, gameId }: { userName: string, onGoToTheory: (topic: string) => void, onRestart: () => void, gameId: number }) {
+  const { data: opQuestions, isLoading: loadingOp } = useGetQuestions(
+    { count: 5, tipo: "operacion" },
+    { query: { queryKey: [...getGetQuestionsQueryKey({ count: 5, tipo: "operacion" }), gameId] } }
+  );
+  const { data: ctxQuestions, isLoading: loadingCtx } = useGetQuestions(
+    { count: 10, tipo: "contexto" },
+    { query: { queryKey: [...getGetQuestionsQueryKey({ count: 10, tipo: "contexto" }), gameId] } }
+  );
   const submitMutation = useSubmitResult();
+
+  const questions = useMemo<Question[]>(() => {
+    if (!opQuestions || !ctxQuestions) return [];
+    return [...opQuestions, ...ctxQuestions].sort(() => Math.random() - 0.5);
+  }, [opQuestions, ctxQuestions]);
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<{ question_id: number, selected_option: string }[]>([]);
@@ -510,6 +522,9 @@ function GameActive({ userName, onGoToTheory, onRestart }: { userName: string, o
   
   const [showFeedback, setShowFeedback] = useState<"correct" | "incorrect" | null>(null);
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
+
+  const isLoading = loadingOp || loadingCtx;
+  const totalQuestions = 15;
 
   if (isLoading) return <div className="py-20 text-center font-bold text-slate-500">Preparando desafío...</div>;
   if (!questions || questions.length === 0) return <div className="py-20 text-center text-slate-500">Error cargando preguntas.</div>;
@@ -519,7 +534,7 @@ function GameActive({ userName, onGoToTheory, onRestart }: { userName: string, o
   }
 
   const question = questions[currentIndex];
-  const progress = ((currentIndex) / 15) * 100;
+  const progress = ((currentIndex) / totalQuestions) * 100;
   const currentScore = answers.filter((a, i) => a.selected_option === questions[i].respuesta_correcta).length;
 
   const handleAnswer = (option: string) => {
@@ -536,7 +551,7 @@ function GameActive({ userName, onGoToTheory, onRestart }: { userName: string, o
       setShowFeedback(null);
       setSelectedOption(null);
       
-      if (currentIndex < 14) {
+      if (currentIndex < totalQuestions - 1) {
         setCurrentIndex(c => c + 1);
       } else {
         submitMutation.mutate({ data: { student_name: userName, answers: newAnswers, mode: "game" } }, {
@@ -554,7 +569,7 @@ function GameActive({ userName, onGoToTheory, onRestart }: { userName: string, o
           Puntos: {currentScore}
         </div>
         <div className="text-right text-sm font-bold text-slate-500">
-          Pregunta {currentIndex + 1} de 15
+          Pregunta {currentIndex + 1} de {totalQuestions}
         </div>
       </div>
       <Progress value={progress} className="h-3 mb-8 rounded-full bg-slate-200" />

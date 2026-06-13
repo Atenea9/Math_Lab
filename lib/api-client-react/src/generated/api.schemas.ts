@@ -55,12 +55,21 @@ export interface AuthUser {
   curso?: string;
 }
 
+export type QuestionTipo = typeof QuestionTipo[keyof typeof QuestionTipo];
+
+
+export const QuestionTipo = {
+  operacion: 'operacion',
+  contexto: 'contexto',
+} as const;
+
 export interface Question {
   id: number;
   enunciado: string;
   opciones: string[];
   respuesta_correcta: string;
   tema_asociado: string;
+  tipo: QuestionTipo;
 }
 
 /**
@@ -95,6 +104,15 @@ export interface EvaluationResult {
   topics_to_reinforce: string[];
 }
 
+export type StudentResultMode = typeof StudentResultMode[keyof typeof StudentResultMode];
+
+
+export const StudentResultMode = {
+  practice: 'practice',
+  game: 'game',
+  evaluation: 'evaluation',
+} as const;
+
 export interface StudentResult {
   id: number;
   student_name: string;
@@ -102,6 +120,12 @@ export interface StudentResult {
   total: number;
   topics_to_reinforce: string[];
   submitted_at: string;
+  mode: StudentResultMode;
+}
+
+export interface RegisteredStudent {
+  student_name: string;
+  last_activity: string;
 }
 
 export interface ScoreBucket {
@@ -119,5 +143,27 @@ export interface StatsSummary {
 export type GetQuestionsParams = {
 topic?: string;
 count?: number;
+tipo?: GetQuestionsTipo;
 };
+
+export type GetQuestionsTipo = typeof GetQuestionsTipo[keyof typeof GetQuestionsTipo];
+
+
+export const GetQuestionsTipo = {
+  operacion: 'operacion',
+  contexto: 'contexto',
+} as const;
+
+export type GetResultsParams = {
+mode?: GetResultsMode;
+};
+
+export type GetResultsMode = typeof GetResultsMode[keyof typeof GetResultsMode];
+
+
+export const GetResultsMode = {
+  practice: 'practice',
+  game: 'game',
+  evaluation: 'evaluation',
+} as const;
 

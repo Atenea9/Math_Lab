@@ -5,6 +5,7 @@
  * MathLab Enteros - Educational Platform API
  * OpenAPI spec version: 0.1.0
  */
+import type { QuestionTipo } from './questionTipo';
 
 export interface Question {
   id: number;
@@ -12,4 +13,5 @@ export interface Question {
   opciones: string[];
   respuesta_correcta: string;
   tema_asociado: string;
+  tipo: QuestionTipo;
 }

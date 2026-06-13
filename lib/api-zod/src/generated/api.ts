@@ -48,11 +48,12 @@ export const GetMeResponse = zod.object({
 
 
 /**
- * @summary Get questions, optionally filtered by topic and count
+ * @summary Get questions, optionally filtered by topic, tipo and count
  */
 export const GetQuestionsQueryParams = zod.object({
   "topic": zod.coerce.string().optional(),
-  "count": zod.coerce.number().optional()
+  "count": zod.coerce.number().optional(),
+  "tipo": zod.enum(['operacion', 'contexto']).optional()
 })
 
 export const GetQuestionsResponseItem = zod.object({
@@ -60,21 +61,27 @@ export const GetQuestionsResponseItem = zod.object({
   "enunciado": zod.string(),
   "opciones": zod.array(zod.string()),
   "respuesta_correcta": zod.string(),
-  "tema_asociado": zod.string()
+  "tema_asociado": zod.string(),
+  "tipo": zod.enum(['operacion', 'contexto'])
 })
 export const GetQuestionsResponse = zod.array(GetQuestionsResponseItem)
 
 
 /**
- * @summary Get all student results (teacher only)
+ * @summary Get student results (teacher only)
  */
+export const GetResultsQueryParams = zod.object({
+  "mode": zod.enum(['practice', 'game', 'evaluation']).optional()
+})
+
 export const GetResultsResponseItem = zod.object({
   "id": zod.number(),
   "student_name": zod.string(),
   "score": zod.number(),
   "total": zod.number(),
   "topics_to_reinforce": zod.array(zod.string()),
-  "submitted_at": zod.string()
+  "submitted_at": zod.string(),
+  "mode": zod.enum(['practice', 'game', 'evaluation'])
 })
 export const GetResultsResponse = zod.array(GetResultsResponseItem)
 
@@ -98,6 +105,16 @@ export const SubmitResultResponse = zod.object({
   "feedback": zod.string(),
   "topics_to_reinforce": zod.array(zod.string())
 })
+
+
+/**
+ * @summary Get list of registered students (students who have submitted any result)
+ */
+export const GetStudentsResponseItem = zod.object({
+  "student_name": zod.string(),
+  "last_activity": zod.string()
+})
+export const GetStudentsResponse = zod.array(GetStudentsResponseItem)
 
 
 /**

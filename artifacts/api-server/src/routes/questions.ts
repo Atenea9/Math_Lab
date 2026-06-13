@@ -4,9 +4,9 @@ import { questions, sampleQuestions, TOPICS } from "../data/questions";
 const router = Router();
 
 router.get("/questions", (req, res) => {
-  const { topic, count } = req.query as { topic?: string; count?: string };
+  const { topic, count, tipo } = req.query as { topic?: string; count?: string; tipo?: string };
 
-  if (!topic && !count) {
+  if (!topic && !count && !tipo) {
     res.json(questions);
     return;
   }
@@ -22,7 +22,12 @@ router.get("/questions", (req, res) => {
     return;
   }
 
-  const result = sampleQuestions(n ?? questions.length, topic);
+  if (tipo && tipo !== "operacion" && tipo !== "contexto") {
+    res.status(400).json({ error: "Tipo no reconocido" });
+    return;
+  }
+
+  const result = sampleQuestions(n ?? questions.length, topic, tipo);
   res.json(result);
 });
 

@@ -8,6 +8,7 @@ export const resultsTable = pgTable("results", {
   score: integer("score").notNull(),
   total: integer("total").notNull(),
   topics_to_reinforce: text("topics_to_reinforce").notNull().default("[]"),
+  mode: text("mode").notNull().default("game"),
   submitted_at: timestamp("submitted_at").notNull().defaultNow(),
 });
 

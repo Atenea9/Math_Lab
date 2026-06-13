@@ -4,6 +4,7 @@ export interface Question {
   opciones: string[];
   respuesta_correcta: string;
   tema_asociado: string;
+  tipo: "operacion" | "contexto";
 }
 
 export const TOPICS = {
@@ -17,13 +18,14 @@ export type TopicKey = keyof typeof TOPICS;
 export type TopicValue = (typeof TOPICS)[TopicKey];
 
 export const questions: Question[] = [
-  // ── SUMA (12) ──────────────────────────────────────────────────────────────
+  // ── SUMA (12 operación + 2 contexto) ───────────────────────────────────────
   {
     id: 1,
     enunciado: "¿Cuánto es (-5) + 3?",
     opciones: ["-8", "-2", "2", "8"],
     respuesta_correcta: "-2",
     tema_asociado: TOPICS.SUMA,
+    tipo: "operacion",
   },
   {
     id: 2,
@@ -31,6 +33,7 @@ export const questions: Question[] = [
     opciones: ["-11", "-3", "3", "11"],
     respuesta_correcta: "-11",
     tema_asociado: TOPICS.SUMA,
+    tipo: "operacion",
   },
   {
     id: 3,
@@ -38,6 +41,7 @@ export const questions: Question[] = [
     opciones: ["-4", "4", "-20", "20"],
     respuesta_correcta: "-4",
     tema_asociado: TOPICS.SUMA,
+    tipo: "operacion",
   },
   {
     id: 4,
@@ -45,6 +49,7 @@ export const questions: Question[] = [
     opciones: ["-30", "30", "0", "-15"],
     respuesta_correcta: "0",
     tema_asociado: TOPICS.SUMA,
+    tipo: "operacion",
   },
   {
     id: 5,
@@ -52,6 +57,7 @@ export const questions: Question[] = [
     opciones: ["8", "4", "-4", "-8"],
     respuesta_correcta: "4",
     tema_asociado: TOPICS.SUMA,
+    tipo: "operacion",
   },
   {
     id: 6,
@@ -59,6 +65,7 @@ export const questions: Question[] = [
     opciones: ["-12", "-6", "6", "12"],
     respuesta_correcta: "-12",
     tema_asociado: TOPICS.SUMA,
+    tipo: "operacion",
   },
   {
     id: 7,
@@ -66,6 +73,7 @@ export const questions: Question[] = [
     opciones: ["14", "-14", "-6", "6"],
     respuesta_correcta: "-6",
     tema_asociado: TOPICS.SUMA,
+    tipo: "operacion",
   },
   {
     id: 8,
@@ -73,6 +81,7 @@ export const questions: Question[] = [
     opciones: ["14", "-14", "0", "7"],
     respuesta_correcta: "0",
     tema_asociado: TOPICS.SUMA,
+    tipo: "operacion",
   },
   {
     id: 9,
@@ -80,6 +89,7 @@ export const questions: Question[] = [
     opciones: ["-12", "12", "-28", "28"],
     respuesta_correcta: "-12",
     tema_asociado: TOPICS.SUMA,
+    tipo: "operacion",
   },
   {
     id: 10,
@@ -87,6 +97,7 @@ export const questions: Question[] = [
     opciones: ["-14", "14", "6", "-6"],
     respuesta_correcta: "6",
     tema_asociado: TOPICS.SUMA,
+    tipo: "operacion",
   },
   {
     id: 11,
@@ -94,6 +105,7 @@ export const questions: Question[] = [
     opciones: ["5", "-5", "0", "-10"],
     respuesta_correcta: "-5",
     tema_asociado: TOPICS.SUMA,
+    tipo: "operacion",
   },
   {
     id: 12,
@@ -101,15 +113,33 @@ export const questions: Question[] = [
     opciones: ["-5", "5", "21", "-21"],
     respuesta_correcta: "5",
     tema_asociado: TOPICS.SUMA,
+    tipo: "contexto",
+  },
+  {
+    id: 51,
+    enunciado: "La temperatura a las 6am era -12°C y al mediodía subió 9°C. ¿Cuál fue la temperatura al mediodía?",
+    opciones: ["-21°C", "-3°C", "3°C", "21°C"],
+    respuesta_correcta: "-3°C",
+    tema_asociado: TOPICS.SUMA,
+    tipo: "contexto",
+  },
+  {
+    id: 52,
+    enunciado: "Ana tiene una deuda de $-25 y recibe $30 de su padre. ¿Cuánto dinero tiene ahora?",
+    opciones: ["-55", "-5", "5", "55"],
+    respuesta_correcta: "5",
+    tema_asociado: TOPICS.SUMA,
+    tipo: "contexto",
   },
 
-  // ── RESTA (13) ─────────────────────────────────────────────────────────────
+  // ── RESTA (13 operación + 2 contexto) ─────────────────────────────────────
   {
     id: 13,
     enunciado: "¿Cuánto es 8 - (-3)?",
     opciones: ["5", "11", "-5", "-11"],
     respuesta_correcta: "11",
     tema_asociado: TOPICS.RESTA,
+    tipo: "operacion",
   },
   {
     id: 14,
@@ -117,6 +147,7 @@ export const questions: Question[] = [
     opciones: ["-4", "-8", "4", "8"],
     respuesta_correcta: "-8",
     tema_asociado: TOPICS.RESTA,
+    tipo: "operacion",
   },
   {
     id: 15,
@@ -124,6 +155,7 @@ export const questions: Question[] = [
     opciones: ["-10", "10", "0", "-5"],
     respuesta_correcta: "0",
     tema_asociado: TOPICS.RESTA,
+    tipo: "operacion",
   },
   {
     id: 16,
@@ -131,6 +163,7 @@ export const questions: Question[] = [
     opciones: ["6", "14", "-6", "-14"],
     respuesta_correcta: "14",
     tema_asociado: TOPICS.RESTA,
+    tipo: "operacion",
   },
   {
     id: 17,
@@ -138,6 +171,7 @@ export const questions: Question[] = [
     opciones: ["4", "-4", "-10", "10"],
     respuesta_correcta: "-10",
     tema_asociado: TOPICS.RESTA,
+    tipo: "operacion",
   },
   {
     id: 18,
@@ -145,6 +179,7 @@ export const questions: Question[] = [
     opciones: ["-8", "8", "0", "16"],
     respuesta_correcta: "8",
     tema_asociado: TOPICS.RESTA,
+    tipo: "operacion",
   },
   {
     id: 19,
@@ -152,6 +187,7 @@ export const questions: Question[] = [
     opciones: ["-18", "18", "-6", "6"],
     respuesta_correcta: "-6",
     tema_asociado: TOPICS.RESTA,
+    tipo: "operacion",
   },
   {
     id: 20,
@@ -159,6 +195,7 @@ export const questions: Question[] = [
     opciones: ["10", "20", "-10", "-20"],
     respuesta_correcta: "20",
     tema_asociado: TOPICS.RESTA,
+    tipo: "operacion",
   },
   {
     id: 21,
@@ -166,6 +203,7 @@ export const questions: Question[] = [
     opciones: ["-10", "10", "-4", "4"],
     respuesta_correcta: "-4",
     tema_asociado: TOPICS.RESTA,
+    tipo: "operacion",
   },
   {
     id: 22,
@@ -173,6 +211,7 @@ export const questions: Question[] = [
     opciones: ["13", "-13", "5", "-5"],
     respuesta_correcta: "-5",
     tema_asociado: TOPICS.RESTA,
+    tipo: "operacion",
   },
   {
     id: 23,
@@ -180,6 +219,7 @@ export const questions: Question[] = [
     opciones: ["-12", "12", "-8", "8"],
     respuesta_correcta: "8",
     tema_asociado: TOPICS.RESTA,
+    tipo: "operacion",
   },
   {
     id: 24,
@@ -187,6 +227,7 @@ export const questions: Question[] = [
     opciones: ["0", "-2", "2", "-1"],
     respuesta_correcta: "-2",
     tema_asociado: TOPICS.RESTA,
+    tipo: "operacion",
   },
   {
     id: 25,
@@ -194,15 +235,25 @@ export const questions: Question[] = [
     opciones: ["4°C", "-4°C", "10°C", "-10°C"],
     respuesta_correcta: "-10°C",
     tema_asociado: TOPICS.RESTA,
+    tipo: "contexto",
+  },
+  {
+    id: 53,
+    enunciado: "Un buzo está a -15 metros de profundidad y sube 8 metros. ¿A qué profundidad queda ahora?",
+    opciones: ["23 m", "-23 m", "-7 m", "7 m"],
+    respuesta_correcta: "-7 m",
+    tema_asociado: TOPICS.RESTA,
+    tipo: "contexto",
   },
 
-  // ── MULTIPLICACIÓN (13) ───────────────────────────────────────────────────
+  // ── MULTIPLICACIÓN (13 operación + 2 contexto) ────────────────────────────
   {
     id: 26,
     enunciado: "¿Cuánto es (-4) × (-3)?",
     opciones: ["-12", "12", "-7", "7"],
     respuesta_correcta: "12",
     tema_asociado: TOPICS.MULTIPLICACION,
+    tipo: "operacion",
   },
   {
     id: 27,
@@ -210,6 +261,7 @@ export const questions: Question[] = [
     opciones: ["30", "-30", "11", "-11"],
     respuesta_correcta: "-30",
     tema_asociado: TOPICS.MULTIPLICACION,
+    tipo: "operacion",
   },
   {
     id: 28,
@@ -217,6 +269,7 @@ export const questions: Question[] = [
     opciones: ["14", "-14", "-9", "9"],
     respuesta_correcta: "-14",
     tema_asociado: TOPICS.MULTIPLICACION,
+    tipo: "operacion",
   },
   {
     id: 29,
@@ -224,6 +277,7 @@ export const questions: Question[] = [
     opciones: ["-9", "9", "-6", "6"],
     respuesta_correcta: "9",
     tema_asociado: TOPICS.MULTIPLICACION,
+    tipo: "operacion",
   },
   {
     id: 30,
@@ -231,6 +285,7 @@ export const questions: Question[] = [
     opciones: ["8", "-8", "0", "-9"],
     respuesta_correcta: "-8",
     tema_asociado: TOPICS.MULTIPLICACION,
+    tipo: "operacion",
   },
   {
     id: 31,
@@ -238,6 +293,7 @@ export const questions: Question[] = [
     opciones: ["-10", "10", "-7", "7"],
     respuesta_correcta: "10",
     tema_asociado: TOPICS.MULTIPLICACION,
+    tipo: "operacion",
   },
   {
     id: 32,
@@ -245,6 +301,7 @@ export const questions: Question[] = [
     opciones: ["6", "-6", "0", "1"],
     respuesta_correcta: "0",
     tema_asociado: TOPICS.MULTIPLICACION,
+    tipo: "operacion",
   },
   {
     id: 33,
@@ -252,6 +309,7 @@ export const questions: Question[] = [
     opciones: ["-36", "36", "-13", "13"],
     respuesta_correcta: "-36",
     tema_asociado: TOPICS.MULTIPLICACION,
+    tipo: "operacion",
   },
   {
     id: 34,
@@ -259,6 +317,7 @@ export const questions: Question[] = [
     opciones: ["-20", "20", "-9", "9"],
     respuesta_correcta: "20",
     tema_asociado: TOPICS.MULTIPLICACION,
+    tipo: "operacion",
   },
   {
     id: 35,
@@ -266,6 +325,7 @@ export const questions: Question[] = [
     opciones: ["21", "-21", "10", "-10"],
     respuesta_correcta: "-21",
     tema_asociado: TOPICS.MULTIPLICACION,
+    tipo: "operacion",
   },
   {
     id: 36,
@@ -273,6 +333,7 @@ export const questions: Question[] = [
     opciones: ["16", "-16", "-6", "6"],
     respuesta_correcta: "-16",
     tema_asociado: TOPICS.MULTIPLICACION,
+    tipo: "operacion",
   },
   {
     id: 37,
@@ -280,6 +341,7 @@ export const questions: Question[] = [
     opciones: ["-1", "1", "0", "2"],
     respuesta_correcta: "1",
     tema_asociado: TOPICS.MULTIPLICACION,
+    tipo: "operacion",
   },
   {
     id: 38,
@@ -287,15 +349,33 @@ export const questions: Question[] = [
     opciones: ["30 m", "-30 m", "11 m", "-11 m"],
     respuesta_correcta: "-30 m",
     tema_asociado: TOPICS.MULTIPLICACION,
+    tipo: "contexto",
+  },
+  {
+    id: 54,
+    enunciado: "Una empresa pierde $4 por cada producto defectuoso. Si tuvo 7 productos defectuosos, ¿cuánto perdió en total?",
+    opciones: ["$28", "-$28", "$3", "-$3"],
+    respuesta_correcta: "-$28",
+    tema_asociado: TOPICS.MULTIPLICACION,
+    tipo: "contexto",
+  },
+  {
+    id: 55,
+    enunciado: "Un ascensor baja 3 pisos por minuto. Si empieza en el piso 0, ¿en qué piso estará después de 6 minutos?",
+    opciones: ["18", "-18", "9", "-9"],
+    respuesta_correcta: "-18",
+    tema_asociado: TOPICS.MULTIPLICACION,
+    tipo: "contexto",
   },
 
-  // ── DIVISIÓN (12) ─────────────────────────────────────────────────────────
+  // ── DIVISIÓN (12 operación + 2 contexto) ──────────────────────────────────
   {
     id: 39,
     enunciado: "¿Cuánto es (-20) ÷ (-4)?",
     opciones: ["-5", "5", "-80", "80"],
     respuesta_correcta: "5",
     tema_asociado: TOPICS.DIVISION,
+    tipo: "operacion",
   },
   {
     id: 40,
@@ -303,6 +383,7 @@ export const questions: Question[] = [
     opciones: ["6", "-6", "54", "-54"],
     respuesta_correcta: "-6",
     tema_asociado: TOPICS.DIVISION,
+    tipo: "operacion",
   },
   {
     id: 41,
@@ -310,6 +391,7 @@ export const questions: Question[] = [
     opciones: ["4", "-4", "-27", "27"],
     respuesta_correcta: "-4",
     tema_asociado: TOPICS.DIVISION,
+    tipo: "operacion",
   },
   {
     id: 42,
@@ -317,6 +399,7 @@ export const questions: Question[] = [
     opciones: ["-3", "3", "-10", "10"],
     respuesta_correcta: "3",
     tema_asociado: TOPICS.DIVISION,
+    tipo: "operacion",
   },
   {
     id: 43,
@@ -324,6 +407,7 @@ export const questions: Question[] = [
     opciones: ["4", "-4", "18", "-18"],
     respuesta_correcta: "-4",
     tema_asociado: TOPICS.DIVISION,
+    tipo: "operacion",
   },
   {
     id: 44,
@@ -331,6 +415,7 @@ export const questions: Question[] = [
     opciones: ["-6", "6", "-40", "40"],
     respuesta_correcta: "6",
     tema_asociado: TOPICS.DIVISION,
+    tipo: "operacion",
   },
   {
     id: 45,
@@ -338,6 +423,7 @@ export const questions: Question[] = [
     opciones: ["5", "-5", "24", "-24"],
     respuesta_correcta: "-5",
     tema_asociado: TOPICS.DIVISION,
+    tipo: "operacion",
   },
   {
     id: 46,
@@ -345,6 +431,7 @@ export const questions: Question[] = [
     opciones: ["-7", "7", "0", "1"],
     respuesta_correcta: "0",
     tema_asociado: TOPICS.DIVISION,
+    tipo: "operacion",
   },
   {
     id: 47,
@@ -352,6 +439,7 @@ export const questions: Question[] = [
     opciones: ["4", "-4", "-21", "21"],
     respuesta_correcta: "-4",
     tema_asociado: TOPICS.DIVISION,
+    tipo: "operacion",
   },
   {
     id: 48,
@@ -359,6 +447,7 @@ export const questions: Question[] = [
     opciones: ["-7", "7", "-48", "48"],
     respuesta_correcta: "7",
     tema_asociado: TOPICS.DIVISION,
+    tipo: "operacion",
   },
   {
     id: 49,
@@ -366,6 +455,7 @@ export const questions: Question[] = [
     opciones: ["5", "-5", "36", "-36"],
     respuesta_correcta: "-5",
     tema_asociado: TOPICS.DIVISION,
+    tipo: "operacion",
   },
   {
     id: 50,
@@ -373,12 +463,32 @@ export const questions: Question[] = [
     opciones: ["-7", "7", "-48", "63"],
     respuesta_correcta: "-7",
     tema_asociado: TOPICS.DIVISION,
+    tipo: "contexto",
+  },
+  {
+    id: 56,
+    enunciado: "Un grupo de 9 amigos debe repartir una deuda total de -$72 en partes iguales. ¿Cuánto le corresponde a cada uno?",
+    opciones: ["-$9", "$9", "-$8", "$8"],
+    respuesta_correcta: "-$8",
+    tema_asociado: TOPICS.DIVISION,
+    tipo: "contexto",
+  },
+  {
+    id: 57,
+    enunciado: "Una planta creció -12 cm (se marchitó) en 4 semanas de forma igual. ¿Cuánto cambió por semana?",
+    opciones: ["3 cm", "-3 cm", "8 cm", "-8 cm"],
+    respuesta_correcta: "-3 cm",
+    tema_asociado: TOPICS.DIVISION,
+    tipo: "contexto",
   },
 ];
 
-/** Returns a random subset of `count` questions. Optionally filtered by topic. */
-export function sampleQuestions(count: number, topic?: string): Question[] {
-  const pool = topic ? questions.filter((q) => q.tema_asociado === topic) : questions;
+/** Returns a random subset of `count` questions. Optionally filtered by topic and/or tipo. */
+export function sampleQuestions(count: number, topic?: string, tipo?: string): Question[] {
+  let pool = topic ? questions.filter((q) => q.tema_asociado === topic) : questions;
+  if (tipo) {
+    pool = pool.filter((q) => q.tipo === tipo);
+  }
   const shuffled = [...pool].sort(() => Math.random() - 0.5);
   return shuffled.slice(0, Math.min(count, shuffled.length));
 }

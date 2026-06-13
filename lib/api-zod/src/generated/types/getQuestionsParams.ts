@@ -5,8 +5,10 @@
  * MathLab Enteros - Educational Platform API
  * OpenAPI spec version: 0.1.0
  */
+import type { GetQuestionsTipo } from './getQuestionsTipo';
 
 export type GetQuestionsParams = {
 topic?: string;
 count?: number;
+tipo?: GetQuestionsTipo;
 };

@@ -5,6 +5,7 @@
  * MathLab Enteros - Educational Platform API
  * OpenAPI spec version: 0.1.0
  */
+import type { StudentResultMode } from './studentResultMode';
 
 export interface StudentResult {
   id: number;
@@ -13,4 +14,5 @@ export interface StudentResult {
   total: number;
   topics_to_reinforce: string[];
   submitted_at: string;
+  mode: StudentResultMode;
 }

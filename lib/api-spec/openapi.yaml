@@ -80,7 +80,7 @@ paths:
     get:
       operationId: getQuestions
       tags: [questions]
-      summary: Get questions, optionally filtered by topic and count
+      summary: Get questions, optionally filtered by topic, tipo and count
       parameters:
         - name: topic
           in: query
@@ -92,6 +92,12 @@ paths:
           required: false
           schema:
             type: integer
+        - name: tipo
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [operacion, contexto]
       responses:
         "200":
           description: List of questions
@@ -106,7 +112,14 @@ paths:
     get:
       operationId: getResults
       tags: [results]
-      summary: Get all student results (teacher only)
+      summary: Get student results (teacher only)
+      parameters:
+        - name: mode
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [practice, game, evaluation]
       responses:
         "200":
           description: List of results
@@ -133,6 +146,21 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/EvaluationResult"
+
+  /students:
+    get:
+      operationId: getStudents
+      tags: [results]
+      summary: Get list of registered students (students who have submitted any result)
+      responses:
+        "200":
+          description: List of registered students
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/RegisteredStudent"
 
   /stats/summary:
     get:
@@ -193,7 +221,7 @@ components:
 
     Question:
       type: object
-      required: [id, enunciado, opciones, respuesta_correcta, tema_asociado]
+      required: [id, enunciado, opciones, respuesta_correcta, tema_asociado, tipo]
       properties:
         id:
           type: integer
@@ -207,6 +235,9 @@ components:
           type: string
         tema_asociado:
           type: string
+        tipo:
+          type: string
+          enum: [operacion, contexto]
 
     QuizSubmission:
       type: object
@@ -251,7 +282,7 @@ components:
 
     StudentResult:
       type: object
-      required: [id, student_name, score, total, topics_to_reinforce, submitted_at]
+      required: [id, student_name, score, total, topics_to_reinforce, submitted_at, mode]
       properties:
         id:
           type: integer
@@ -266,6 +297,18 @@ components:
           items:
             type: string
         submitted_at:
+          type: string
+        mode:
+          type: string
+          enum: [practice, game, evaluation]
+
+    RegisteredStudent:
+      type: object
+      required: [student_name, last_activity]
+      properties:
+        student_name:
+          type: string
+        last_activity:
           type: string
 
     StatsSummary:
