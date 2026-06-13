@@ -17,9 +17,26 @@ export const LoginInputRole = {
   profesor: 'profesor',
 } as const;
 
+/**
+ * Curso del estudiante (solo requerido para estudiantes)
+ */
+export type LoginInputCurso = typeof LoginInputCurso[keyof typeof LoginInputCurso];
+
+
+export const LoginInputCurso = {
+  Sexto: 'Sexto',
+  Septimo: 'Septimo',
+  Octavo: 'Octavo',
+} as const;
+
 export interface LoginInput {
+  /** Nombre completo del usuario (nombres y apellidos) */
   username: string;
   role: LoginInputRole;
+  /** Código del estudiante (solo requerido para estudiantes) */
+  codigo?: string;
+  /** Curso del estudiante (solo requerido para estudiantes) */
+  curso?: LoginInputCurso;
 }
 
 export type AuthUserRole = typeof AuthUserRole[keyof typeof AuthUserRole];
@@ -34,6 +51,8 @@ export interface AuthUser {
   id: string;
   username: string;
   role: AuthUserRole;
+  codigo?: string;
+  curso?: string;
 }
 
 export interface Question {

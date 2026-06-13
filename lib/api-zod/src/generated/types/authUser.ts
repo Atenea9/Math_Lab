@@ -11,4 +11,6 @@ export interface AuthUser {
   id: string;
   username: string;
   role: AuthUserRole;
+  codigo?: string;
+  curso?: string;
 }

@@ -5,9 +5,15 @@
  * MathLab Enteros - Educational Platform API
  * OpenAPI spec version: 0.1.0
  */
+import type { LoginInputCurso } from './loginInputCurso';
 import type { LoginInputRole } from './loginInputRole';
 
 export interface LoginInput {
+  /** Nombre completo del usuario (nombres y apellidos) */
   username: string;
   role: LoginInputRole;
+  /** Código del estudiante (solo requerido para estudiantes) */
+  codigo?: string;
+  /** Curso del estudiante (solo requerido para estudiantes) */
+  curso?: LoginInputCurso;
 }

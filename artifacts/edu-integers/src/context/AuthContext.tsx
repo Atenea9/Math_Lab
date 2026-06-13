@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, ReactNode } from "react";
+import { createContext, useContext, useState, ReactNode } from "react";
 import { AuthUser, useLogin, useLogout, LoginInputRole } from "@workspace/api-client-react";
 import { useLocation } from "wouter";
 import { useToast } from "@/hooks/use-toast";
@@ -6,7 +6,7 @@ import { useToast } from "@/hooks/use-toast";
 interface AuthContextType {
   user: AuthUser | null;
   isLoading: boolean;
-  login: (username: string, role: LoginInputRole) => Promise<void>;
+  login: (username: string, role: LoginInputRole, codigo?: string, curso?: string) => Promise<void>;
   logout: () => Promise<void>;
 }
 
@@ -14,7 +14,7 @@ const AuthContext = createContext<AuthContextType | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(() => {
-    const saved = localStorage.getItem("user");
+    const saved = localStorage.getItem("mathlab_user");
     return saved ? JSON.parse(saved) : null;
   });
   const [isLoading, setIsLoading] = useState(false);
@@ -24,21 +24,30 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const loginMutation = useLogin();
   const logoutMutation = useLogout();
 
-  const login = async (username: string, role: LoginInputRole) => {
+  const login = async (username: string, role: LoginInputRole, codigo?: string, curso?: string) => {
     setIsLoading(true);
     try {
-      const res = await loginMutation.mutateAsync({ data: { username, role } });
+      const res = await loginMutation.mutateAsync({
+        data: {
+          username,
+          role,
+          ...(codigo ? { codigo } : {}),
+          ...(curso ? { curso: curso as "Sexto" | "Septimo" | "Octavo" } : {}),
+        },
+      });
       setUser(res);
-      localStorage.setItem("user", JSON.stringify(res));
+      localStorage.setItem("mathlab_user", JSON.stringify(res));
       setLocation(role === "estudiante" ? "/student" : "/teacher");
       toast({
         title: "¡Bienvenido/a!",
-        description: `Has iniciado sesión como ${role}.`,
+        description: role === "estudiante"
+          ? `Hola ${res.username}, curso ${res.curso}`
+          : `Hola ${res.username}, bienvenido al panel del profesor`,
       });
-    } catch (err) {
+    } catch {
       toast({
-        title: "Error",
-        description: "No se pudo iniciar sesión. Intenta de nuevo.",
+        title: "Error al ingresar",
+        description: "Verifica que todos los campos estén completos e intenta de nuevo.",
         variant: "destructive",
       });
     } finally {
@@ -51,7 +60,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       await logoutMutation.mutateAsync({});
     } finally {
       setUser(null);
-      localStorage.removeItem("user");
+      localStorage.removeItem("mathlab_user");
       setLocation("/");
     }
   };

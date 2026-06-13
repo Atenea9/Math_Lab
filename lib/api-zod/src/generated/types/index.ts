@@ -12,6 +12,7 @@ export * from './authUserRole';
 export * from './evaluationResult';
 export * from './healthStatus';
 export * from './loginInput';
+export * from './loginInputCurso';
 export * from './loginInputRole';
 export * from './question';
 export * from './quizSubmission';

@@ -152,9 +152,17 @@ components:
       properties:
         username:
           type: string
+          description: Nombre completo del usuario (nombres y apellidos)
         role:
           type: string
           enum: [estudiante, profesor]
+        codigo:
+          type: string
+          description: Código del estudiante (solo requerido para estudiantes)
+        curso:
+          type: string
+          enum: [Sexto, Septimo, Octavo]
+          description: Curso del estudiante (solo requerido para estudiantes)
 
     AuthUser:
       type: object
@@ -167,6 +175,10 @@ components:
         role:
           type: string
           enum: [estudiante, profesor]
+        codigo:
+          type: string
+        curso:
+          type: string
 
     Question:
       type: object

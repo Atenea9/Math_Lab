@@ -20,14 +20,18 @@ export const HealthCheckResponse = zod.object({
  * @summary Login with username and role
  */
 export const LoginBody = zod.object({
-  "username": zod.string(),
-  "role": zod.enum(['estudiante', 'profesor'])
+  "username": zod.string().describe('Nombre completo del usuario (nombres y apellidos)'),
+  "role": zod.enum(['estudiante', 'profesor']),
+  "codigo": zod.string().optional().describe('Código del estudiante (solo requerido para estudiantes)'),
+  "curso": zod.enum(['Sexto', 'Septimo', 'Octavo']).optional().describe('Curso del estudiante (solo requerido para estudiantes)')
 })
 
 export const LoginResponse = zod.object({
   "id": zod.string(),
   "username": zod.string(),
-  "role": zod.enum(['estudiante', 'profesor'])
+  "role": zod.enum(['estudiante', 'profesor']),
+  "codigo": zod.string().optional(),
+  "curso": zod.string().optional()
 })
 
 
@@ -37,7 +41,9 @@ export const LoginResponse = zod.object({
 export const GetMeResponse = zod.object({
   "id": zod.string(),
   "username": zod.string(),
-  "role": zod.enum(['estudiante', 'profesor'])
+  "role": zod.enum(['estudiante', 'profesor']),
+  "codigo": zod.string().optional(),
+  "curso": zod.string().optional()
 })
 
 

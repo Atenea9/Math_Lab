@@ -11,12 +11,28 @@ router.post("/auth/login", (req, res) => {
     res.status(400).json({ error: "Datos de login inválidos" });
     return;
   }
-  const { username, role } = parsed.data;
+  const { username, role, codigo, curso } = parsed.data;
   if (!VALID_ROLES.includes(role as (typeof VALID_ROLES)[number])) {
     res.status(400).json({ error: "Rol inválido" });
     return;
   }
-  const user = { id: `${role}-${username}`, username, role };
+  if (role === "estudiante") {
+    if (!codigo || !codigo.trim()) {
+      res.status(400).json({ error: "El código es requerido para estudiantes" });
+      return;
+    }
+    if (!curso) {
+      res.status(400).json({ error: "El curso es requerido para estudiantes" });
+      return;
+    }
+  }
+  const user = {
+    id: `${role}-${username.trim().toLowerCase().replace(/\s+/g, "-")}`,
+    username: username.trim(),
+    role,
+    ...(codigo ? { codigo: codigo.trim() } : {}),
+    ...(curso ? { curso } : {}),
+  };
   res.cookie("user_session", JSON.stringify(user), {
     httpOnly: false,
     maxAge: 24 * 60 * 60 * 1000,
